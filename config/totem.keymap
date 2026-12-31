@@ -23,6 +23,11 @@
             key-positions = <33 36>;
         };
 
+        shift_tab {
+            bindings = <&shift_tab>;
+            key-positions = <20 21>;
+        };
+
         ctrl_shift_tab {
             bindings = <&ctrl_shift_tab>;
             key-positions = <20 21 32>;
@@ -56,6 +61,20 @@
                 <&kp LEFT_ALT>;
 
             label = "ALT_F4";
+        };
+
+        shift_tab: shift_tab {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings =
+                <&macro_press>,
+                <&kp LSHIFT>,
+                <&macro_tap>,
+                <&kp TAB>,
+                <&macro_release>,
+                <&kp LSHIFT>;
+
+            label = "SHIFT_TAB";
         };
 
         ctrl_shift_tab: ctrl_shift_tab {
